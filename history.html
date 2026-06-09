@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>History | Creative Coding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="project-page">
+  <div class="space-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">AS / Creative Coding</a>
+    <a class="back-link" href="index.html">Back to home</a>
+  </header>
+
+  <main class="project-shell">
+    <section class="project-intro">
+      <div>
+        <p class="eyebrow">Documentation</p>
+        <h1>History of the lab.</h1>
+      </div>
+      <div class="project-meta">
+        <strong>Guide</strong>
+        <span>history.html</span>
+        <p>A complete English documentation page for the website structure, the p5.js sketches, their functions, variables, and creative techniques.</p>
+      </div>
+    </section>
+
+    <section class="history-section" id="site-guide">
+      <p class="eyebrow">Website Manual</p>
+      <h2>How the website is organized</h2>
+      <p>
+        This project is a creative coding portfolio built as a futuristic laboratory. The home page,
+        <a href="index.html">index.html</a>, is the main navigation room. It introduces the creative mission and displays a grid
+        of project cards. Each card opens one sketch page, and each sketch page follows the same structure: a header, a project
+        introduction, a short metadata panel, a launch zone, optional controls, and finally the p5.js canvas.
+      </p>
+      <p>
+        The visual identity is centralized in <strong>style.css</strong>. That file controls the cosmic background, cards, buttons,
+        navigation, canvas borders, input controls, project pages, and this documentation page. This makes the site easier to maintain:
+        every sketch can feel like part of the same system without duplicating the design in every HTML file.
+      </p>
+      <p>
+        The sketches themselves are written in individual JavaScript files. For example, <strong>imageFilter.html</strong> loads
+        <strong>imageFilter.js</strong>, and <strong>multitaskAI.html</strong> loads <strong>multitaskAI.js</strong>. Pages that need image
+        selection also load <strong>imageSelector.js</strong>, a shared helper that creates the folder picker, image dropdowns, and
+        cover-style image drawing function. This shared helper exists because several image sketches need the same user workflow.
+      </p>
+      <p>
+        The thinking behind the whole website is modular: HTML describes the room, CSS defines the atmosphere, and JavaScript runs the
+        experiment. This separation keeps the project readable and lets every sketch focus on one creative technique.
+      </p>
+    </section>
+
+    <section class="history-grid" aria-label="Sketch documentation">
+      <article class="history-card">
+        <span>01</span>
+        <h2>Abstract Algorithm</h2>
+        <p>
+          This sketch is designed as an abstract network, almost like a living star map. The main variables are <strong>nodes</strong>,
+          which stores every moving point, and <strong>pulse</strong>, which gives the whole composition a slow breathing rhythm.
+          <strong>setup()</strong> creates the canvas, switches to HSB color mode, and calls <strong>initNodes()</strong>. HSB is used because
+          hue-based colors are easier to vary smoothly than RGB colors.
+        </p>
+        <p>
+          <strong>initNodes()</strong> fills the node array with randomized objects. Each node receives a position, radius, speed,
+          phase, and hue. This is done once at the start and again on click, so the lab can regenerate itself. <strong>draw()</strong>
+          updates every node using <strong>cos()</strong> and <strong>sin()</strong>, wraps positions around the canvas edges, draws soft circles,
+          and checks the distance to other nodes. When two nodes are close enough, a transparent line connects them.
+        </p>
+        <p>
+          The main technique is a particle network. The sketch is built this way because simple local rules create a complex global image:
+          each node only knows how to move and connect to nearby nodes, but together they create a reactive constellation.
+        </p>
+        <a href="abstractAlgorithm.html">Open sketch</a>
+      </article>
+
+      <article class="history-card">
+        <span>02</span>
+        <h2>Combine Image</h2>
+        <p>
+          This sketch is an image-compositing lab. It uses <strong>selectedImageA</strong> and <strong>selectedImageB</strong> to store the two
+          images chosen by the user. The variables <strong>layerA</strong>, <strong>layerB</strong>, and <strong>maskLayer</strong> are separate
+          p5.Graphics buffers. They are used instead of drawing everything directly to the canvas because image blending is easier to control
+          when every visual layer is prepared independently.
+        </p>
+        <p>
+          <strong>setup()</strong> creates the canvas, graphics layers, and dual image selector. <strong>drawLayerA()</strong> and
+          <strong>drawLayerB()</strong> both call <strong>drawImageLayer()</strong>, which either draws a black empty box when no image exists or
+          covers the layer with the selected image and adds a subtle color overlay. <strong>drawMask()</strong> builds a moving radial mask with
+          circles of different alpha values to make the top layer transparent.
+        </p>
+        <p>
+          <strong>draw()</strong> renders layer A first. Only when both images are available does it apply <strong>SCREEN</strong> and
+          <strong>MULTIPLY</strong> blend modes, which are modes to determin how the different layers will be rendered. This structure avoids meaningless filter effects when images are missing. The technique is layer
+          compositing: the sketch treats images like signals that can be merged, tinted, and masked.
+        </p>
+        <a href="combineImage.html">Open sketch</a>
+      </article>
+
+      <article class="history-card">
+        <span>03</span>
+        <h2>Dithering Effect</h2>
+        <p>
+          This sketch converts the canvas into a grid of tiny decision points. The variable <strong>cellSize</strong> defines the resolution:
+          smaller cells would create more detail, while larger cells make the image more graphic. <strong>setup()</strong> creates the canvas
+          and disables outlines with <strong>noStroke()</strong>, because the composition depends on filled blocks.
+        </p>
+        <p>
+          <strong>draw()</strong> loops through every grid cell. For each cell, it calculates a wave value with <strong>sin()</strong> and
+          <strong>cos()</strong>, a field value with <strong>noise()</strong>, and a mouse-controlled multiplier. It then compares this combined
+          value to a repeating threshold. If the value is higher than the threshold, the cell is drawn.
+        </p>
+        <p>
+          The technique is procedural dithering. Instead of using a real image, the sketch builds a pattern from mathematical rules. It is made
+          this way to show how complex textures can come from a simple comparison: value versus threshold.
+        </p>
+        <a href="ditheringEffect.html">Open sketch</a>
+      </article>
+
+      <article class="history-card">
+        <span>04</span>
+        <h2>Game of Life</h2>
+        <p>
+          This sketch starts from Conway's Game of Life and then corrupts it with special cell types. The grid is stored in <strong>grid</strong>,
+          while <strong>cols</strong>, <strong>rows</strong>, and <strong>resolution</strong> define its size. <strong>generationSpeed</strong>
+          controls how fast the simulation updates, and the bomb variables control rare timed explosions.
+        </p>
+        <p>
+          <strong>make2DArray()</strong> creates the grid structure. <strong>makeCell()</strong> creates a cell object with state fields:
+          alive, killer, passive, angel, bomb, and bomb spawn time. <strong>setup()</strong> creates the canvas, initializes the grid randomly,
+          connects the speed buttons, and stores the countdown display.
+        </p>
+        <p>
+          <strong>draw()</strong> is the simulation loop. It checks bombs, draws the grid, updates the countdown, and advances the generation
+          only when enough time has passed. <strong>updateGeneration()</strong> applies the rules: birth, death, survival, special behavior,
+          killer effects, angel conversion, and bombs. <strong>countNeighbors()</strong> and <strong>countKillerNeighbors()</strong> are separated
+          because normal life rules and killer logic need different counts.
+        </p>
+        <p>
+          The sketch has several cell types. A normal white cell is the base life form: it appears when an empty cell has exactly three living
+          neighbors, survives with the usual Game of Life conditions, and disappears when it is too isolated or overcrowded. A red
+          <strong>killer</strong> cell can appear when a living cell is alone and mutates through <strong>makeAloneCell()</strong>; it sometimes
+          kills nearby cells through <strong>kill()</strong>, which makes the grid more aggressive and unstable. A green <strong>passive</strong>
+          cell can also appear from the alone-cell mutation logic; it behaves like a living cell, but if it is surrounded by more than three
+          killer neighbors, it dies, so it represents a weaker organism inside the corrupted ecosystem.
+        </p>
+        <p>
+          A blue <strong>angel</strong> cell is rare and can appear when an isolated normal cell mutates. When at least one angel exists,
+          <strong>hasAngel()</strong> activates <strong>convertKillersToPassive()</strong>, turning every living killer into a passive cell.
+          This gives the simulation a temporary healing behavior: angels do not simply survive, they change the personality of the whole grid.
+          A yellow <strong>bomb</strong> cell is extremely rare and can appear during birth or mutation. It stores its creation time in
+          <strong>bombSpawnTime</strong>, stays alive as a bomb until the delay expires, then <strong>explodeExpiredBombs()</strong> calls
+          <strong>explode()</strong> and clears a circular area around it. Bombs disappear by destroying themselves and nearby cells, creating
+          sudden empty zones that the next generations can recolonize.
+        </p>
+        <p>
+          The technique is a cellular automaton. It is designed as a grid because each cell only needs to know its local neighborhood. The extra
+          cell types make the system feel less predictable while still being rule-based.
+        </p>
+        <a href="gameOfLife.html">Open sketch</a>
+      </article>
+
+      <article class="history-card">
+        <span>05</span>
+        <h2>Image Filter</h2>
+        <p>
+          This lab compares an original image with a processed version. <strong>selectedImage</strong> stores the user's current image.
+          <strong>originalLayer</strong> and <strong>filteredLayer</strong> are used so the original and filtered results can be drawn side by side.
+          This makes the effect understandable because the viewer sees the input and output at the same time.
+        </p>
+        <p>
+          <strong>setup()</strong> creates the canvas, prepares the graphics layers, and connects <strong>createImageSelector()</strong>.
+          <strong>drawOriginal()</strong> draws the selected image using cover scaling. If no image exists, it draws a black layer, so the sketch
+          does not pretend to filter something that is not there.
+        </p>
+        <p>
+          <strong>applyFilter()</strong> copies the original layer into the filtered layer, then uses <strong>loadPixels()</strong> to access the
+          raw RGBA array. It reads red, green, and blue values, calculates an average brightness, and uses <strong>lerp()</strong> to push the image
+          toward a softer altered palette. <strong>draw()</strong> finally displays both panels, frames them, and updates the instruction text.
+        </p>
+        <p>
+          The technique is direct pixel manipulation. It is written this way because pixel arrays reveal how digital filters actually work:
+          every visual change is the result of changing numbers inside color channels.
+        </p>
+        <a href="imageFilter.html">Open sketch</a>
+      </article>
+
+      <article class="history-card">
+        <span>06</span>
+        <h2>Image Glitch</h2>
+        <p>
+          This sketch simulates digital instability. <strong>sourceLayer</strong> stores the current image before distortion, and
+          <strong>selectedImage</strong> decides whether the glitch should run. No image means a black box, because the effect only makes sense
+          when it has real visual data to damage.
+        </p>
+        <p>
+          <strong>setup()</strong> creates the canvas and image selector. <strong>drawSource()</strong> draws the selected image into the source
+          buffer. <strong>draw()</strong> then slices the image into horizontal bands. Each band is copied back to the canvas with a shifting
+          offset using <strong>copy()</strong>, which creates the broken transmission effect.
+        </p>
+        <p>
+          After the slices, the sketch uses <strong>blendMode(ADD)</strong>, <strong>tint()</strong>, and slightly shifted copies of the source
+          layer to create a chromatic glitch. Small random rectangles are drawn like signal artifacts. The technique combines image slicing,
+          channel offset, additive blending, and controlled randomness.
+        </p>
+        <a href="imageGlitch.html">Open sketch</a>
+      </article>
+
+      <article class="history-card">
+        <span>07</span>
+        <h2>Image Pixel</h2>
+        <p>
+          This sketch turns a selected image into a block-based pixel mosaic. <strong>pixelStep</strong> controls the spacing between sampled
+          pixels and is mapped from the mouse position. <strong>imageLayer</strong> is a hidden graphics buffer used to draw and read the image
+          cleanly before reconstructing it on the main canvas.
+        </p>
+        <p>
+          <strong>setup()</strong> creates the canvas, disables outlines, creates the graphics buffer, and connects the image selector.
+          <strong>draw()</strong> first checks whether an image exists. If not, the canvas stays black. If yes, it draws the image into
+          <strong>imageLayer</strong>, calls <strong>loadPixels()</strong>, and samples the pixel array at regular grid positions.
+        </p>
+        <p>
+          For each sampled point, the code reads red, green, and blue values, calculates brightness, maps that brightness to a square size,
+          and draws a colored rectangle. The technique is image sampling. It is made this way because pixelation is not just lowering resolution:
+          it is a decision about what color to sample and how to redraw that sample.
+        </p>
+        <a href="imagePixel.html">Open sketch</a>
+      </article>
+
+      <article class="history-card">
+        <span>08</span>
+        <h2>Interactive</h2>
+        <p>
+          This sketch is built around user presence. The main array, <strong>rings</strong>, stores expanding circles. Each ring has a position,
+          hue, radius, speed, stroke weight, and alpha. <strong>setup()</strong> creates the canvas, sets HSB color mode, and removes fill so the
+          rings feel like energy waves rather than solid objects.
+        </p>
+        <p>
+          <strong>draw()</strong> paints a transparent background, draws a moving line field, updates every ring, and pulls rings slightly toward
+          the mouse with <strong>lerp()</strong>. When a ring fades out, it is removed from the array with <strong>splice()</strong>. Every few
+          frames, a new random ring is also created, so the sketch remains alive even without interaction.
+        </p>
+        <p>
+          <strong>mouseDragged()</strong> adds rings continuously, while <strong>mousePressed()</strong> creates a burst of eight rings.
+          <strong>addRing()</strong> centralizes ring creation and limits the array size. The technique is event-driven animation with fading
+          particles and easing toward the cursor.
+        </p>
+        <a href="interactive.html">Open sketch</a>
+      </article>
+
+      <article class="history-card">
+        <span>09</span>
+        <h2>L-System</h2>
+        <p>
+          This lab grows an organic structure from a symbolic grammar. <strong>axiom</strong> is the starting sentence, <strong>sentence</strong>
+          is the current generated string, <strong>rules</strong> defines replacement logic, <strong>generation</strong> tracks growth, and
+          <strong>angle</strong> controls branch rotation. The code uses this grammar approach because plant-like complexity can emerge from
+          repeated simple replacements.
+        </p>
+        <p>
+          <strong>setup()</strong> creates controls for generating, changing color, and resetting the tree. <strong>generate()</strong> reads every
+          character in <strong>sentence</strong> and replaces it through <strong>ruleMap</strong>. <strong>nextGeneration()</strong> prevents the
+          system from growing beyond the maximum generation so the sketch stays readable and performant.
+        </p>
+        <p>
+          <strong>turtle()</strong> interprets the generated string as drawing commands. F draws a segment, + and - rotate, [ saves the current
+          transformation, and ] restores it. <strong>drawSegment()</strong> draws branches with thickness based on depth and sometimes adds leaves.
+          <strong>getTree()</strong> estimates the bounds of the plant before drawing, so the tree can be centered in the canvas.
+        </p>
+        <p>
+          The technique is turtle graphics plus L-system rewriting. It is designed this way because the string contains the plan, while the turtle
+          converts that plan into visible geometry.
+        </p>
+        <a href="lSystem.html">Open sketch</a>
+      </article>
+
+      <article class="history-card">
+        <span>10</span>
+        <h2>Markov Chain</h2>
+        <p>
+          This sketch generates text from probability. <strong>sourceText</strong> is the default text, <strong>markovIndex</strong> stores the
+          word transitions, <strong>generated</strong> stores the final output, and the input/button variables control the interface.
+          It also supports external .txt files so the system can learn from new material.
+        </p>
+        <p>
+          <strong>setup()</strong> creates the canvas, builds the first Markov index, creates a seed input, creates a file picker, and connects
+          the generate button. <strong>buildMarkov()</strong> cleans text, splits it into words, and records which words can follow each word.
+          <strong>generateNewText()</strong> starts generation from the user's seed when possible.
+        </p>
+        <p>
+          <strong>generateText()</strong> walks through the Markov index: it looks at the current word, chooses one of its possible next words,
+          and repeats this process. If the chain reaches a dead end, it jumps to a random word. <strong>handleTextFile()</strong> reads a chosen
+          text file, rebuilds the index, updates the status message, and generates a new result.
+        </p>
+        <p>
+          The technique is a first-order Markov chain. It is intentionally simple: the text does not understand meaning, but it imitates local
+          word-to-word rhythm from the source.
+        </p>
+        <a href="markovChain.html">Open sketch</a>
+      </article>
+
+      <article class="history-card">
+        <span>11</span>
+        <h2>Multitask AI</h2>
+        <p>
+          This sketch creates colored arrow agents that react to colored targets. <strong>bots</strong> stores every arrow with position, velocity,
+          role, and energy. <strong>targets</strong> stores colored target objects. <strong>roles</strong> defines the three color families:
+          yellow, pink, and blue. This structure is used so color is not only visual; it becomes behavior.
+        </p>
+        <p>
+          <strong>setup()</strong> creates the agents, creates two starting targets per color, and builds the controls. <strong>createControls()</strong>
+          adds dropdowns for target color and movement mode. <strong>createTarget()</strong> and <strong>moveTarget()</strong> keep target creation
+          and relocation consistent.
+        </p>
+        <p>
+          <strong>draw()</strong> updates each bot. It asks <strong>getBotGoal()</strong> what the bot should follow, adds a steering vector toward
+          that goal, adds a small noise-based wander vector, limits velocity, moves the bot, and redraws it. In individual mode, a bot chooses the
+          nearest target of its own color. In follow mode, agents of the same color form a chain, while the first one still leads toward a target.
+        </p>
+        <p>
+          The technique is steering behavior with roles. It is designed this way because the sketch becomes readable: blue arrows care about blue
+          targets, pink arrows care about pink targets, and yellow arrows care about yellow targets.
+        </p>
+        <a href="multitaskAI.html">Open sketch</a>
+      </article>
+
+      <article class="history-card">
+        <span>12</span>
+        <h2>Pipe</h2>
+        <p>
+          This sketch is a tile-based pipe system. <strong>grid</strong> stores the pipe cells, <strong>cols</strong> and <strong>rows</strong>
+          define the grid size, and <strong>tile</strong> calculates the size of each cell. Each grid cell has a pipe type and a flow phase.
+          The sketch is built as a grid because pipes are naturally modular: each piece is a small repeatable unit.
+        </p>
+        <p>
+          <strong>setup()</strong> creates the canvas, calculates tile size, and calls <strong>buildGrid()</strong>. <strong>buildGrid()</strong>
+          fills the grid with random pipe types. <strong>draw()</strong> loops through every cell and calls <strong>drawTile()</strong>. It also
+          mutates one random tile every 42 frames, keeping the system in motion.
+        </p>
+        <p>
+          <strong>drawTile()</strong> draws each pipe twice: first a darker thick base, then a thinner cyan highlight. Depending on the type,
+          it draws a horizontal line, vertical line, or arc. <strong>drawPulse()</strong> adds a small amber dot that suggests flow through the
+          pipe. The technique is tile graphics with simple geometry and animated signal markers.
+        </p>
+        <a href="pipe.html">Open sketch</a>
+      </article>
+
+      <article class="history-card">
+        <span>13</span>
+        <h2>Planet Generator</h2>
+        <p>
+          This sketch is a 3D procedural terrain generator. <strong>numBoxes</strong> and <strong>sideLength</strong> define the block world.
+          <strong>heightScale</strong> animates the terrain between flat and raised states, while <strong>worldSeed</strong> lets the user create
+          a new terrain pattern. The level constants decide whether a point becomes water, rock, sand, grass, forest, or tree terrain.
+        </p>
+        <p>
+          <strong>setup()</strong> creates a WEBGL canvas, adds buttons, creates a camera, positions it, seeds the noise, and disables strokes.
+          <strong>draw()</strong> clears the scene, enables orbit control, updates height animation, applies rotation, adds lights, and draws the
+          world. This order matters because WEBGL scenes need camera, transformation, light, and geometry to work together.
+        </p>
+        <p>
+          <strong>drawTerrain()</strong> loops over the block grid and calls <strong>drawBox()</strong>. <strong>drawBox()</strong> gets a noise
+          value, converts it into height with <strong>getBoxHeight()</strong>, chooses a color with <strong>getColour()</strong>, draws the block,
+          and sometimes adds a tree. <strong>drawTree()</strong> stacks simple boxes to create trunks and leaves.
+        </p>
+        <p>
+          The technique is procedural 3D terrain with Perlin noise. It is made from boxes because the block aesthetic makes height, material,
+          and world generation easy to read.
+        </p>
+        <a href="planetGenerator.html">Open sketch</a>
+      </article>
+
+      <article class="history-card">
+        <span>14</span>
+        <h2>Random Agent</h2>
+        <p>
+          This sketch creates wandering drawing agents. <strong>agents</strong> stores the moving entities, and <strong>running</strong> decides
+          whether the simulation updates. Each agent contains x/y position, angle, speed, hue, and step size. The agent object is designed this
+          way because every walker needs its own memory.
+        </p>
+        <p>
+          <strong>setup()</strong> creates the canvas and buttons for start, stop, and reset. <strong>resetAgents()</strong> clears the canvas and
+          creates 22 agents at the center with random directions and colors. <strong>draw()</strong> exits early when paused; otherwise it draws a
+          transparent rectangle over the canvas to slowly fade old trails.
+        </p>
+        <p>
+          During each frame, every agent chooses a small random turn, moves forward, resets near the center if it leaves the canvas, draws a line
+          from the previous position to the new one, and draws a small dot at its current location. <strong>agentColor()</strong> maps stored hue
+          families to actual RGB colors with alpha.
+        </p>
+        <p>
+          The technique is random walk drawing. The sketch is built around accumulated traces, so the final image is not a single frame but the
+          memory of many small decisions over time.
+        </p>
+        <a href="randomAgent.html">Open sketch</a>
+      </article>
+
+      <article class="history-card">
+        <span>15</span>
+        <h2>Flow Field</h2>
+        <p>
+          This sketch is a particle system driven by an invisible vector field. The main variables are <strong>particles</strong>,
+          <strong>fieldSeed</strong>, and <strong>particleCount</strong>. Each particle stores its position, velocity, color family, and life.
+          The sketch is designed this way because a flow field is not drawn directly: it is revealed through the motion of many small agents.
+        </p>
+        <p>
+          <strong>setup()</strong> creates the canvas, switches to HSB color mode, and calls <strong>resetField()</strong>. <strong>resetField()</strong>
+          clears the particle array, chooses a new noise seed, paints the background, and creates hundreds of particles at random positions.
+          A seed is used so every reset creates a different invisible current while keeping the field coherent during one run.
+        </p>
+        <p>
+          <strong>draw()</strong> slowly fades the old frame with a transparent rectangle, then updates every particle. It stores the old position,
+          asks <strong>getFieldForce()</strong> for a noise-based direction, adds a small attraction toward the mouse, limits velocity, moves the
+          particle, and draws a line from old to new position. <strong>outside()</strong> checks if a particle has left the canvas, and
+          <strong>respawnParticle()</strong> gives it a new life.
+        </p>
+        <p>
+          The technique is a noise vector field. It is useful because <strong>noise()</strong> produces smooth variation, so nearby particles tend
+          to move in related directions instead of jittering randomly.
+        </p>
+        <a href="flowField.html">Open sketch</a>
+      </article>
+
+      <article class="history-card">
+        <span>16</span>
+        <h2>Solar Clock</h2>
+        <p>
+          This sketch turns real time into a miniature solar system. There are no large arrays because the composition is based on three known
+          values: hour, minute, and second. <strong>setup()</strong> creates the canvas, sets angle mode, and chooses a monospace font so the time
+          label feels technical and stable.
+        </p>
+        <p>
+          <strong>draw()</strong> reads <strong>hour()</strong>, <strong>minute()</strong>, <strong>second()</strong>, and <strong>millis()</strong>.
+          It translates the origin to the center, draws three orbital rings, and maps each time unit to an angle. The hour planet moves slowly,
+          the minute planet moves faster, and the second planet moves continuously with millisecond interpolation.
+        </p>
+        <p>
+          <strong>drawOrbit()</strong> draws the circular paths. <strong>drawPlanet()</strong> receives an angle, radius, size, color, and label,
+          then computes the x/y position with <strong>cos()</strong> and <strong>sin()</strong>. This function exists so all three planets use
+          the same logic and only their parameters change.
+        </p>
+        <p>
+          The technique is time mapping. The sketch is built this way because clocks are usually linear or numeric, but p5 makes it possible to
+          translate time into spatial movement.
+        </p>
+        <a href="solarClock.html">Open sketch</a>
+      </article>
+
+      <article class="history-card">
+        <span>17</span>
+        <h2>Audio Bloom</h2>
+        <p>
+          This sketch turns nearby music into a moving visual bloom. It uses the browser microphone through <strong>p5.AudioIn</strong> and analyzes
+          the incoming sound with <strong>p5.FFT</strong>. The main variables are <strong>mic</strong>, <strong>fft</strong>, <strong>listening</strong>,
+          <strong>particles</strong>, and <strong>bandCount</strong>. This method is different from the rest of the project because the animation is
+          not controlled by random movement, mouse position, image pixels, or cellular rules; it is controlled by live sound from the room.
+        </p>
+        <p>
+          <strong>setup()</strong> creates the canvas, switches to HSB color mode, creates the <strong>Start listening</strong> button, initializes
+          the microphone, and creates an FFT analyzer. The button is necessary because browsers do not allow microphone audio to start automatically:
+          the user must click and allow microphone access. <strong>startListening()</strong> calls <strong>userStartAudio()</strong>, starts the
+          microphone, connects the FFT analyzer to the mic input, and changes the button text to show that the sketch is listening.
+        </p>
+        <p>
+          <strong>draw()</strong> asks the FFT for the current frequency spectrum and also extracts <strong>bass</strong>, <strong>mid</strong>, and
+          <strong>treble</strong> energy. It also reads <strong>mic.getLevel()</strong>, which gives a general loudness value. These values are then
+          sent into the visual functions. Bass expands the main circles, treble shifts colors and speed, and the microphone level changes particle
+          size and pulse strength.
+        </p>
+        <p>
+          <strong>drawAudioHalo()</strong> converts frequency bands into circular arcs, so the full spectrum becomes a radial equalizer.
+          <strong>updateParticles()</strong> moves small orbiting particles and makes them expand with the music. <strong>drawCore()</strong> draws
+          the central bloom, and <strong>drawStatus()</strong> explains whether the sketch is waiting for permission or actively listening.
+          <strong>makeParticle()</strong> creates reusable particle objects. The technique is live audio analysis: sound is separated into
+          frequency energy, then mapped into radius, color, alpha, and motion.
+        </p>
+        <a href="neuralBloom.html">Open sketch</a>
+      </article>
+
+      <article class="history-card">
+        <span>18</span>
+        <h2>Orbit Recorder</h2>
+        <p>
+          This sketch is an interactive drawing tool. <strong>trail</strong> stores the user's recorded mouse path, and <strong>echoes</strong>
+          stores small particles that orbit around recorded points. The idea is that drawing is not only a line: every gesture leaves animated
+          memory around it.
+        </p>
+        <p>
+          <strong>setup()</strong> creates the canvas and a clear button. <strong>clearOrbit()</strong> empties both arrays. <strong>draw()</strong>
+          clears the screen, draws a guide grid, draws the recorded trail, then updates the orbiting echoes. This order keeps the interface readable:
+          the grid is background, the path is the main record, and the echoes are animated decoration.
+        </p>
+        <p>
+          <strong>drawGuideGrid()</strong> draws faint reference lines. <strong>drawTrail()</strong> uses <strong>beginShape()</strong>,
+          <strong>vertex()</strong>, and <strong>endShape()</strong> to connect the stored points. <strong>updateEchoes()</strong> advances every
+          echo around its center using trigonometry, fades it, and removes it when invisible.
+        </p>
+        <p>
+          <strong>mouseDragged()</strong> records points only inside the canvas, limits the trail length, and creates a new echo for each motion
+          sample. The technique combines gesture capture, path drawing, and orbit animation.
+        </p>
+        <a href="orbitRecorder.html">Open sketch</a>
+      </article>
+
+      <article class="history-card">
+        <span>19</span>
+        <h2>Fourier Signal</h2>
+        <p>
+          This sketch replaces the branching crystal with a <strong>discrete Fourier transform</strong> drawing system. The main variables are
+          <strong>signal</strong>, <strong>spectrum</strong>, <strong>trace</strong>, and <strong>time</strong>. The signal is a hidden closed shape,
+          the spectrum stores its circular frequency components, and the trace records the path reconstructed by rotating circles.
+        </p>
+        <p>
+          <strong>setup()</strong> creates the canvas, adds the <strong>New signal</strong> button, and calls <strong>resetSignal()</strong>.
+          <strong>resetSignal()</strong> builds a new source path with <strong>createSignal()</strong>, calculates its Fourier spectrum with
+          <strong>discreteFourier()</strong>, sorts the circles by radius, and clears the trace. This is done so the largest, most important
+          circular movements are drawn first.
+        </p>
+        <p>
+          <strong>createSignal()</strong> generates a noisy flower-like closed path. It is not displayed directly. Instead, <strong>discreteFourier()</strong>
+          decomposes that path into many rotating vectors. For each frequency, it calculates a real part, imaginary part, radius, and phase. This is
+          the key method: a complex shape is converted into a sum of circular motions.
+        </p>
+        <p>
+          <strong>draw()</strong> calls <strong>drawEpicycles()</strong>, stores the endpoint, and then uses <strong>drawTrace()</strong> to reveal
+          the reconstructed curve. <strong>drawEpicycles()</strong> draws each circle and vector in sequence: the end of one rotating vector becomes
+          the center of the next. This creates a visible explanation of Fourier reconstruction, where a drawing is rebuilt by many synchronized
+          orbits. This method is new in the project because it uses signal decomposition rather than noise, agents, pixels, grids, or branching.
+        </p>
+        <a href="crystalGrowth.html">Open sketch</a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
